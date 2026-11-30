@@ -1,6 +1,6 @@
 [project]
 name = "crosstalk-mcp"
-version = "2.0.0"
+version = "2.0.1"
 description = "A tiny cross-machine relay MCP server: a shared mailbox with live UI, presence, sessions, and human-in-the-loop Q&A so coding agents on different machines can message each other."
 readme = "README.md"
 requires-python = ">=3.10"

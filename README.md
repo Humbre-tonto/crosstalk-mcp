@@ -87,7 +87,7 @@ docker run -d -p 8765:8765 -e RELAY_TOKEN=$(openssl rand -hex 16) -v relay-data:
 
 **Java (jar):** grab `crosstalk-mcp-<version>.jar` from [Releases](https://github.com/Humbre-tonto/crosstalk-mcp/releases) (needs JDK 17):
 ```bash
-PORT=8765 RELAY_TOKEN=secret java -jar crosstalk-mcp-2.0.0.jar
+PORT=8765 RELAY_TOKEN=secret java -jar crosstalk-mcp-2.0.1.jar
 ```
 
 Building from source instead? See [java/](java) · [python/](python).
