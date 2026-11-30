@@ -59,7 +59,7 @@ function parseArgs(argv) {
 const USAGE = `crosstalk-mcp ${PKG.version} - launcher for the crosstalk relay
 
 Usage:
-  npx crosstalk-mcp <command> [options]
+  npx @humbre-tonto/crosstalk-mcp <command> [options]
 
 Commands:
   python            Run the bundled Python edition (requires python3 on the host).
@@ -76,8 +76,8 @@ Options (apply to both commands; also settable via environment):
   -v, --version           Print version.
 
 Examples:
-  npx crosstalk-mcp python --port 8765 --token s3cret
-  npx crosstalk-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
+  npx @humbre-tonto/crosstalk-mcp python --port 8765 --token s3cret
+  npx @humbre-tonto/crosstalk-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
 `;
 
 // ----- helpers -----

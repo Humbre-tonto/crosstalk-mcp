@@ -1,14 +1,17 @@
 # crosstalk-mcp (npx launcher)
 
+> Published as **`@humbre-tonto/crosstalk-mcp`**. The unscoped `crosstalk-mcp` package on npm is an
+> unrelated project — don't run `npx crosstalk-mcp`.
+
 One-command launcher for the [crosstalk-mcp](https://github.com/Humbre-tonto/crosstalk-mcp) relay —
 a tiny cross-machine relay MCP server. It boots the relay two ways:
 
 ```bash
 # Run the bundled Python edition (needs python3 3.10+ on the host)
-npx crosstalk-mcp python --port 8765 --token s3cret
+npx @humbre-tonto/crosstalk-mcp python --port 8765 --token s3cret
 
 # Run the published Docker image (needs docker on the host)
-npx crosstalk-mcp docker --port 8765 --participants "humanX:tokX,humanY:tokY"
+npx @humbre-tonto/crosstalk-mcp docker --port 8765 --participants "humanX:tokX,humanY:tokY"
 ```
 
 Once running, agents connect their MCP client to `POST /mcp`, and humans open `/ui` in a browser.
