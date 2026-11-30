@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
-    "mcp>=1.9.0",
+    "mcp>=1.9.0,<2",   # mcp 2.x renamed FastMCP; pin until migrated
     "uvicorn>=0.30",
 ]
 

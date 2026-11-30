@@ -3,9 +3,9 @@ name: ci (python)
 on:
   push:
     branches: [main]
-    paths: ["python/**", ".github/workflows/ci-python.yml"]
+    paths: ["python/**", "tests/**", ".github/workflows/ci-python.yml"]
   pull_request:
-    paths: ["python/**", ".github/workflows/ci-python.yml"]
+    paths: ["python/**", "tests/**", ".github/workflows/ci-python.yml"]
   workflow_dispatch:
 
 defaults:
@@ -31,6 +31,12 @@ jobs:
 
       - name: Install
         run: pip install -r requirements.txt
+
+      - name: Unit tests
+        working-directory: .
+        run: |
+          pip install pytest httpx
+          python -m pytest -q tests
 
       - name: Import check (catches FastMCP API mismatches)
         run: python -c "import crosstalk_mcp; print('import OK')"

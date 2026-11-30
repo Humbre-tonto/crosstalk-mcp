@@ -117,19 +117,19 @@ function forwardSignals(child) {
 }
 
 function ensurePythonDeps(py, pyDir) {
-  const check = spawnSync(py, ["-c", "import mcp, uvicorn, starlette"], { stdio: "ignore" });
+  const check = spawnSync(py, ["-c", "import uvicorn, starlette; from mcp.server.fastmcp import FastMCP"], { stdio: "ignore" });
   if (check.status === 0) return true;
   console.error("crosstalk-mcp: installing Python dependencies (mcp, uvicorn)...");
   const reqs = path.join(pyDir, "requirements.txt");
   const args = fs.existsSync(reqs)
     ? ["-m", "pip", "install", "-r", reqs]
-    : ["-m", "pip", "install", "mcp>=1.9.0", "uvicorn>=0.30"];
+    : ["-m", "pip", "install", "mcp>=1.9.0,<2", "uvicorn>=0.30"];
   const inst = spawnSync(py, args, { stdio: "inherit" });
   if (inst.status !== 0) {
     console.error(
       "crosstalk-mcp: could not install Python dependencies automatically.\n" +
         "  Install them yourself (ideally in a virtualenv) and re-run, e.g.:\n" +
-        `    ${py} -m pip install mcp uvicorn`
+        `    ${py} -m pip install "mcp<2" uvicorn`
     );
     return false;
   }
