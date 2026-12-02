@@ -59,7 +59,7 @@ function parseArgs(argv) {
 const USAGE = `crosstalk-mcp ${PKG.version} - launcher for the crosstalk relay
 
 Usage:
-  npx crosstalk-mcp <command> [options]
+  npx @humbre-tonto/crosstalk-mcp <command> [options]
 
 Commands:
   python            Run the bundled Python edition (requires python3 on the host).
@@ -76,8 +76,8 @@ Options (apply to both commands; also settable via environment):
   -v, --version           Print version.
 
 Examples:
-  npx crosstalk-mcp python --port 8765 --token s3cret
-  npx crosstalk-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
+  npx @humbre-tonto/crosstalk-mcp python --port 8765 --token s3cret
+  npx @humbre-tonto/crosstalk-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
 `;
 
 // ----- helpers -----
@@ -117,19 +117,19 @@ function forwardSignals(child) {
 }
 
 function ensurePythonDeps(py, pyDir) {
-  const check = spawnSync(py, ["-c", "import mcp, uvicorn, starlette"], { stdio: "ignore" });
+  const check = spawnSync(py, ["-c", "import uvicorn, starlette; from mcp.server.fastmcp import FastMCP"], { stdio: "ignore" });
   if (check.status === 0) return true;
   console.error("crosstalk-mcp: installing Python dependencies (mcp, uvicorn)...");
   const reqs = path.join(pyDir, "requirements.txt");
   const args = fs.existsSync(reqs)
     ? ["-m", "pip", "install", "-r", reqs]
-    : ["-m", "pip", "install", "mcp>=1.9.0", "uvicorn>=0.30"];
+    : ["-m", "pip", "install", "mcp>=1.9.0,<2", "uvicorn>=0.30"];
   const inst = spawnSync(py, args, { stdio: "inherit" });
   if (inst.status !== 0) {
     console.error(
       "crosstalk-mcp: could not install Python dependencies automatically.\n" +
         "  Install them yourself (ideally in a virtualenv) and re-run, e.g.:\n" +
-        `    ${py} -m pip install mcp uvicorn`
+        `    ${py} -m pip install "mcp<2" uvicorn`
     );
     return false;
   }

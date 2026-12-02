@@ -87,6 +87,30 @@ jobs:
           # `permissions: id-token: write` above and add:
           #   password: ${{ secrets.PYPI_API_TOKEN }}
 
+  # ---- npm: publish the npx launcher (@humbre-tonto/crosstalk-mcp) ----
+  # Needs repo secret NPM_TOKEN (npm automation token with publish rights on the scope).
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+      - name: Set package version from the tag
+        working-directory: npx
+        run: npm version "${VERSION#v}" --no-git-tag-version --allow-same-version
+      - name: Publish
+        working-directory: npx
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "::warning::NPM_TOKEN not set; skipping npm publish"; exit 0; fi
+          npm publish --access public --provenance
+
   # ---- Docker images to GHCR (one per edition) ----
   docker:
     runs-on: ubuntu-latest
