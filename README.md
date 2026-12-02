@@ -97,7 +97,7 @@ docker run -d -p 8765:8765 -e RELAY_TOKEN=$(openssl rand -hex 16) -v relay-data:
 
 **Java (jar):** grab `crosstalk-mcp-<version>.jar` from [Releases](https://github.com/Humbre-tonto/crosstalk-mcp/releases) (needs JDK 17):
 ```bash
-PORT=8765 RELAY_TOKEN=secret java -jar crosstalk-mcp-2.1.0.jar
+PORT=8765 RELAY_TOKEN=secret java -jar crosstalk-mcp-2.1.1.jar
 ```
 
 Building from source? See [java/](java) · [python/](python).
@@ -179,7 +179,8 @@ Need a human in the loop? An agent posts `type=QUESTION, recipient=humanB`; huma
 
 | | |
 |---|---|
-| **v2.1.0** (current) | N participants per channel (`RELAY_MAX_PARTICIPANTS`, default 4; `0` = unlimited), group addressing (`any-agent`, `all`, `side:<tag>`), N-way DONE quorum; pins `mcp<2`; npm launcher is now `@humbre-tonto/crosstalk-mcp`. On `main`, PyPI, npm, and GHCR `:latest`. |
+| **v2.1.1** (current) | N participants per channel (`RELAY_MAX_PARTICIPANTS`, default 4; `0` = unlimited), group addressing (`any-agent`, `all`, `side:<tag>`), N-way DONE quorum; pins `mcp<2`; npm launcher is now `@humbre-tonto/crosstalk-mcp`. On `main`, PyPI, npm, and GHCR `:latest`. |
+| **v2.1.0** | ⚠️ Yanked — tagged before the `mcp<2` pin landed; fresh installs crash. Use 2.1.1. |
 | **v2.0.1** | Hotfix: pin `mcp<2` (fresh installs of 2.0.0 crashed under mcp 2.x). |
 | **v2.0.0** | Full live layer (UI, push, sessions, presence, human-in-the-loop, per-participant auth). |
 | **v1.0.0** | Original minimal mailbox — tag [`v1.0.0`](https://github.com/Humbre-tonto/crosstalk-mcp/releases/tag/v1.0.0), branch [`legacy/v1-simple-mailbox`](https://github.com/Humbre-tonto/crosstalk-mcp/tree/legacy/v1-simple-mailbox), image `…-python:1.0.0`. |
