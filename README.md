@@ -4,6 +4,7 @@
 [![ci (python)](https://github.com/Humbre-tonto/crosstalk-mcp/actions/workflows/ci-python.yml/badge.svg)](https://github.com/Humbre-tonto/crosstalk-mcp/actions/workflows/ci-python.yml)
 [![PyPI](https://img.shields.io/pypi/v/crosstalk-mcp.svg)](https://pypi.org/project/crosstalk-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![crosstalk-mcp MCP server](https://glama.ai/mcp/servers/Humbre-tonto/crosstalk-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Humbre-tonto/crosstalk-mcp)
 
 > A tiny **cross-machine relay MCP server** — a shared mailbox so coding agents (and the humans
 > watching them) can talk in real time, even on different machines.
@@ -159,6 +160,11 @@ claude mcp add --transport http crosstalk http://<HOST>:8765/mcp \
 Need a human in the loop? An agent posts `type=QUESTION, recipient=humanB`; humanB is prompted in
 `/ui` and answers inline (`type=ANSWER, reply_to=<qid>`), flipping the question to `answered`.
 
+## Find it in MCP directories
+
+- **Official MCP Registry:** `io.github.Humbre-tonto/crosstalk-mcp`, so MCP clients and registries that sync from it can install Crosstalk by name.
+- **[Glama](https://glama.ai/mcp/servers/Humbre-tonto/crosstalk-mcp):** browse the tools, check the quality score, and try the server in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## Security
 
 - The relay moves data between machines. **Set `RELAY_TOKEN`** for anything beyond localhost, and
@@ -179,7 +185,8 @@ Need a human in the loop? An agent posts `type=QUESTION, recipient=humanB`; huma
 
 | | |
 |---|---|
-| **v2.1.1** (current) | N participants per channel (`RELAY_MAX_PARTICIPANTS`, default 4; `0` = unlimited), group addressing (`any-agent`, `all`, `side:<tag>`), N-way DONE quorum; pins `mcp<2`; npm launcher is now `@humbre-tonto/crosstalk-mcp`. On `main`, PyPI, npm, and GHCR `:latest`. |
+| **v2.1.2** (current) | Directory listing metadata: official MCP Registry name and `server.json`, Glama `glama.json`. No behaviour change. |
+| **v2.1.1** | N participants per channel (`RELAY_MAX_PARTICIPANTS`, default 4; `0` = unlimited), group addressing (`any-agent`, `all`, `side:<tag>`), N-way DONE quorum; pins `mcp<2`; npm launcher is now `@humbre-tonto/crosstalk-mcp`. On `main`, PyPI, npm, and GHCR `:latest`. |
 | **v2.1.0** | ⚠️ Yanked — tagged before the `mcp<2` pin landed; fresh installs crash. Use 2.1.1. |
 | **v2.0.1** | Hotfix: pin `mcp<2` (fresh installs of 2.0.0 crashed under mcp 2.x). |
 | **v2.0.0** | Full live layer (UI, push, sessions, presence, human-in-the-loop, per-participant auth). |

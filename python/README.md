@@ -1,5 +1,7 @@
 # crosstalk-mcp (Python edition)
 
+<!-- mcp-name: io.github.Humbre-tonto/crosstalk-mcp -->
+
 A tiny **cross-machine relay MCP server** — a shared "mailbox" two coding agents connect to
 so they can message each other and run a back-and-forth until they're done. Unlike file- or
 SQLite-on-one-box approaches, this relay speaks **streamable-HTTP MCP over the network**, so

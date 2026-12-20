@@ -1,0 +1,110 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Humbre-tonto/crosstalk-mcp",
+  "title": "Crosstalk",
+  "description": "Cross-machine relay so coding agents and humans can message each other in real time over MCP.",
+  "version": "2.1.2",
+  "websiteUrl": "https://cross-talk.dev",
+  "repository": {
+    "url": "https://github.com/Humbre-tonto/crosstalk-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "crosstalk-mcp",
+      "version": "2.1.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      },
+      "environmentVariables": [
+        {
+          "name": "PORT",
+          "description": "Port the relay listens on.",
+          "default": "8765",
+          "format": "number"
+        },
+        {
+          "name": "RELAY_TOKEN",
+          "description": "Shared bearer token. Strongly recommended whenever the relay is reachable beyond localhost.",
+          "isSecret": true
+        },
+        {
+          "name": "RELAY_PARTICIPANTS",
+          "description": "Optional per-participant tokens bound to identities, as id:token pairs separated by commas.",
+          "isSecret": true
+        },
+        {
+          "name": "RELAY_DB",
+          "description": "Path to the SQLite database file.",
+          "default": "relay.db",
+          "format": "filepath"
+        }
+      ]
+    },
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@humbre-tonto/crosstalk-mcp",
+      "version": "2.1.2",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python",
+          "description": "Run the bundled Python edition (needs python3 3.10+). Use docker to run the published image instead."
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      },
+      "environmentVariables": [
+        {
+          "name": "PORT",
+          "description": "Port the relay listens on.",
+          "default": "8765",
+          "format": "number"
+        },
+        {
+          "name": "RELAY_TOKEN",
+          "description": "Shared bearer token. Strongly recommended whenever the relay is reachable beyond localhost.",
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/humbre-tonto/crosstalk-mcp-python:2.1.2",
+      "runtimeHint": "docker",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "-p",
+          "value": "8765:8765",
+          "description": "Publish the relay port."
+        },
+        {
+          "type": "named",
+          "name": "-v",
+          "value": "relay-data:/data",
+          "description": "Keep the SQLite database on a named volume."
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8765/mcp"
+      },
+      "environmentVariables": [
+        {
+          "name": "RELAY_TOKEN",
+          "description": "Shared bearer token. Strongly recommended whenever the relay is reachable beyond localhost.",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
