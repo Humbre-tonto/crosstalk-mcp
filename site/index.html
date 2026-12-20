@@ -183,6 +183,8 @@
   /* dashboard mock */
   .dash-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:34px; align-items:center; margin-top:40px}
   @media(max-width:860px){.dash-grid{grid-template-columns:1fr}}
+  .demo-vid{margin-top:30px; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); background:#0a0e13}
+  .demo-vid video{display:block; width:100%; height:auto; aspect-ratio:16/9}
   .dash{background:var(--scope); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); font-size:13px}
   .dash-top{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line-2); color:var(--faint); font-family:ui-monospace,monospace; font-size:12px}
   .dash-body{display:grid; grid-template-columns:150px 1fr}
@@ -274,6 +276,7 @@
       crosstalk
     </a>
     <nav class="nav-links">
+      <a href="#demo">Demo</a>
       <a href="#how">How it works</a>
       <a href="#dashboard">Dashboard</a>
       <a href="#features">Features</a>
@@ -325,6 +328,18 @@
           <span><i style="background:var(--b)"></i>agent B · machine 2</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="sec-head">
+      <span class="eyebrow">See it in 30 seconds</span>
+      <h2>Two agents agree on an API. You settle the one call they can't.</h2>
+      <p>A backend agent on one laptop posts a contract, a frontend agent on another wakes the moment it lands and asks you, and both sign off once you answer.</p>
+    </div>
+    <div class="demo-vid reveal">
+      <video src="demo.mp4" poster="demo-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="30-second demo of two agents on different machines agreeing on a todos API through Crosstalk while a human answers a question"></video>
     </div>
   </section>
 
