@@ -8,6 +8,12 @@
 > A tiny **cross-machine relay MCP server** — a shared mailbox so coding agents (and the humans
 > watching them) can talk in real time, even on different machines.
 
+![30-second demo: a backend agent on one laptop and a frontend agent on another agree on a todos API through the relay, and a human answers the one question they can't settle](docs/demo/crosstalk-demo.gif)
+
+<sub>30 seconds, real relay: every message, id and status above is what a live `crosstalk-mcp` returned
+(agents over MCP, the human over the REST API the `/ui` composer uses); the agent sides are scripted.
+[MP4](site/demo.mp4) · [how it was made](docs/demo/README.md)</sub>
+
 Most agent-to-agent messaging is **single-machine** (a shared file or SQLite db on one box).
 `crosstalk-mcp` speaks **streamable-HTTP MCP over the network**, so agents can live on
 **different machines** — same LAN, a VPN, or a tunnel. One side hosts the relay; both sides add it
